@@ -1,8 +1,5 @@
-### File 2: `math/02_probability_sampling.md`
-
-```markdown
 # Probability & Sampling: Conditional, Independence, CLT, CI
-**Date covered:** Sun 20 Dec 2026 (catch-up for Dec 15 block)
+**Date covered:** Sun 20 Dec 2026 (catch-up for Dec 15 block)  
 **Code file:** `math/02_probability_sampling.py`
 
 ---
@@ -46,14 +43,14 @@ Probability counts how often events happen *given conditions*. Sampling is avera
 
 ## 3. Hands-On Solving (Two Dice)
 
-**Total outcomes:** 6 × 6 = 36
+**Total outcomes:** `6 × 6 = 36`
 
 ### Q1: `P(sum = 8)`
 - Sum = 8 pairs: `(2,6), (3,5), (4,4), (5,3), (6,2)` → 5 pairs
 - **`P(sum = 8) = 5/36 ≈ 0.1389`**
 
 ### Q2: `P(sum = 8 | first die is even)`
-- Condition B: first die even ∈ {2,4,6} → 3 × 6 = 18 outcomes
+- Condition B: first die even ∈ `{2, 4, 6}` → `3 × 6 = 18` outcomes
 - Sum 8 AND first even: `(2,6), (4,4), (6,2)` → 3 pairs
 - **`P(sum=8 | first even) = 3/18 = 1/6 ≈ 0.1667`**
 
@@ -63,28 +60,27 @@ Probability counts how often events happen *given conditions*. Sampling is avera
 - `5/36 ≠ 6/36` → **NOT independent** (knowing first die is even slightly raises chance of sum=8)
 
 ### Q4: CLT + 95% CI (Exponential Population)
-- Population: exponential(scale=1), `μ ≈ 1.0`, `σ ≈ 1.0` (very skewed)
-- For `n = 5`: `SE = 1/√5 ≈ 0.447` → CI width ≈ ±0.876
-- For `n = 50`: `SE = 1/√50 ≈ 0.141` → CI width ≈ ±0.277
-- SE shrinks by `√(50/5) = √10 ≈ 3.16` when n goes 5 → 50
-- Sample means at n=50 look bell-shaped despite skewed population
+- Population: `exponential(scale=1)`, `μ ≈ 1.0`, `σ ≈ 1.0` (very skewed)
+- For `n = 5`: `SE = 1/√5 ≈ 0.447` → CI width ≈ `±0.876`
+- For `n = 50`: `SE = 1/√50 ≈ 0.141` → CI width ≈ `±0.277`
+- SE shrinks by `√(50/5) = √10 ≈ 3.16` when `n` goes `5 → 50`
+- Sample means at `n = 50` look bell-shaped despite skewed population
 
 ---
 
 ## 4. Code Verification (outputs)
-
-- `P(sum=8)` sim ≈ **0.1389** (exact 5/36)
-- `P(sum=8 | first even)` sim ≈ **0.1667** (exact 3/18)
-- Population: exponential, mean ≈ 1.0, sd ≈ 1.0
-- Sample means n=5 → lumpy, moderately spread
-- Sample means n=50 → clean bell curve, narrower (SE shrinks by √10)
+- `P(sum=8)` sim ≈ **0.1389** (exact `5/36`)
+- `P(sum=8 | first even)` sim ≈ **0.1667** (exact `3/18`)
+- Population: exponential, `mean ≈ 1.0`, `sd ≈ 1.0`
+- Sample means `n=5` → lumpy, moderately spread
+- Sample means `n=50` → clean bell curve, narrower (SE shrinks by `√10`)
 
 ---
 
 ## 5. What the CLT Plots Show
-- Left: exponential population — smashed left, long right tail (not a bell)
-- Middle (n=5): sample means start normalising, still lopsided
-- Right (n=50): clean bell curve, narrower spread
+- **Left:** exponential population — smashed left, long right tail (not a bell)
+- **Middle (`n=5`):** sample means start normalising, still lopsided
+- **Right (`n=50`):** clean bell curve, narrower spread
 
 **Takeaway:** *No matter how weird the population, the average of a big enough sample turns into a bell curve, and its wobble shrinks as `1/√n`.*
 
@@ -95,4 +91,5 @@ Probability counts how often events happen *given conditions*. Sampling is avera
 - Thinking 95% CI means "95% chance μ is inside" — it's about long-run coverage
 - Forgetting to divide by `√n` (using SD instead of SE)
 - Using `replace=True` when sampling from a finite population without replacement
-- Typo: `rng.norma1` (number 1) instead of `rng.normal` (letter l)
+- Typo: `rng.norma1` (number `1`) instead of `rng.normal` (letter `l`)
+
