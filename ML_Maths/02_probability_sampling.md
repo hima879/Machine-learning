@@ -1,6 +1,3 @@
-
----
-
 ### File 2: `math/02_probability_sampling.md`
 
 ```markdown
